@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quick Taskboard</title>
+<link rel="icon" type="image/png" href="data:image/png;base64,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">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0f1117;--bg2:#1a1c25;--bg3:#242733;--bg4:#2e3142;
+  --tx:#e8e9ed;--tx2:#9ca0b0;--tx3:#6b7084;
+  --accent:#6c8aff;--accent2:#4e6ae6;--accent-glow:rgba(108,138,255,.15);
+  --danger:#ff6b6b;--danger-bg:rgba(255,107,107,.12);
+  --warn:#ffb347;--warn-bg:rgba(255,179,71,.12);
+  --green:#5cd65c;--green-bg:rgba(92,214,92,.12);
+  --radius:10px;--radius-lg:14px;
+  --shadow:0 2px 12px rgba(0,0,0,.3);
+  --font:'Segoe UI','Hiragino Kaku Gothic ProN','Noto Sans JP',sans-serif;
+  --mono:'SF Mono','Consolas',monospace;
+  --transition:all .2s ease;
+}
+html{font-size:15px;background:var(--bg)}
+body{font-family:var(--font);color:var(--tx);min-height:100vh;display:flex;flex-direction:column;line-height:1.55;overflow-x:hidden}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit;font-size:inherit}
+input,select,textarea{font-family:inherit;font-size:inherit;color:var(--tx);background:var(--bg);border:1.5px solid var(--bg4);border-radius:var(--radius);padding:.55rem .7rem;outline:none;transition:var(--transition);width:100%}
+input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-glow)}
+select{-webkit-appearance:none;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%239ca0b0' stroke-width='2.5'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right .6rem center;padding-right:2rem}
+textarea{resize:vertical;min-height:60px}
+input[type="date"]{cursor:pointer}
+input[type="date"]::-webkit-calendar-picker-indicator{filter:invert(.7);cursor:pointer}
+
+header{background:var(--bg2);border-bottom:1px solid var(--bg3);padding:.8rem 1.2rem;position:sticky;top:0;z-index:100}
+.header-top{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap}
+.logo{font-size:1.2rem;font-weight:700;letter-spacing:-.02em;display:flex;align-items:center;gap:.5rem;white-space:nowrap}
+.logo-img{width:30px;height:30px;border-radius:7px;object-fit:cover}
+.logo-text{background:linear-gradient(135deg,#3b82f6,#8b5cf6);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.header-actions{display:flex;align-items:center;gap:.5rem;margin-left:auto;flex-wrap:wrap}
+.header-row2{display:flex;align-items:center;gap:.5rem;margin-top:.6rem;flex-wrap:wrap}
+
+.btn{padding:.45rem .85rem;border-radius:var(--radius);font-size:.82rem;font-weight:600;transition:var(--transition);display:inline-flex;align-items:center;gap:.35rem;white-space:nowrap}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{background:var(--accent2);transform:translateY(-1px)}
+.btn-ghost{background:var(--bg3);color:var(--tx2)}
+.btn-ghost:hover{background:var(--bg4);color:var(--tx)}
+.btn-danger{background:var(--danger-bg);color:var(--danger)}
+.btn-danger:hover{background:rgba(255,107,107,.22)}
+.btn-sm{padding:.3rem .6rem;font-size:.78rem}
+.btn-xs{padding:.2rem .45rem;font-size:.72rem}
+
+.search-box{background:var(--bg);border:1.5px solid var(--bg4);border-radius:var(--radius);padding:.4rem .65rem;font-size:.82rem;width:180px;transition:var(--transition)}
+.search-box:focus{width:240px;border-color:var(--accent)}
+.filter-select{font-size:.82rem;padding:.38rem .55rem;padding-right:1.8rem;background-color:var(--bg);width:auto;min-width:90px}
+.toggle-label{display:flex;align-items:center;gap:.35rem;font-size:.78rem;color:var(--tx2);cursor:pointer;white-space:nowrap}
+.toggle-label input[type="checkbox"]{accent-color:var(--accent);width:15px;height:15px;cursor:pointer}
+
+main{flex:1;padding:1rem 1.2rem;max-width:1200px;width:100%;margin:0 auto}
+.task-count{font-size:.78rem;color:var(--tx3);margin-bottom:.7rem}
+.task-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:.75rem;align-items:start;width:100%}
+
+.card{background:var(--bg2);border:1px solid var(--bg3);border-radius:var(--radius-lg);overflow:hidden;transition:var(--transition);position:relative;min-width:0}
+.card:hover{border-color:var(--bg4);box-shadow:var(--shadow)}
+.card.dragging{opacity:.45;transform:scale(.97)}
+.card.drag-over{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-glow)}
+.card-color-bar{height:4px;width:100%;display:block}
+.card-body{padding:.85rem 1rem .75rem}
+.card-header{display:flex;align-items:flex-start;gap:.5rem;margin-bottom:.4rem}
+.card-title{font-size:.95rem;font-weight:650;flex:1;word-break:break-word;line-height:1.4;min-width:0;overflow-wrap:break-word}
+.card-actions{display:flex;gap:.2rem;flex-shrink:0}
+.card-actions button{width:28px;height:28px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:.82rem;transition:var(--transition)}
+.card-actions button:hover{background:var(--bg4)}
+.card-desc{font-size:.8rem;color:var(--tx2);margin-bottom:.5rem;word-break:break-word;white-space:pre-wrap;max-height:3.5em;overflow:hidden;line-height:1.5}
+.card-meta{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap;margin-top:.45rem}
+.badge{font-size:.7rem;font-weight:600;padding:.18rem .5rem;border-radius:20px;display:inline-flex;align-items:center;gap:.25rem;white-space:nowrap}
+.badge-todo{background:var(--bg3);color:var(--tx2)}
+.badge-doing{background:rgba(108,138,255,.15);color:var(--accent)}
+.badge-done{background:var(--green-bg);color:var(--green)}
+.badge-overdue{background:var(--danger-bg);color:var(--danger);animation:pulse 2s infinite}
+.badge-archived{background:var(--warn-bg);color:var(--warn)}
+.badge-category{font-size:.68rem;padding:.15rem .45rem;border-radius:12px;color:#fff;font-weight:600;max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.card-due{font-size:.75rem;color:var(--tx3);display:flex;align-items:center;gap:.25rem}
+.card-status-select{font-size:.75rem;padding:.2rem .35rem;padding-right:1.5rem;background-color:var(--bg);border-radius:6px;margin-left:auto;width:auto;min-width:72px}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.7}}
+.card .btn-restore{margin-top:.4rem;font-size:.75rem;padding:.25rem .55rem}
+.drag-handle{cursor:grab;color:var(--tx3);font-size:.9rem;user-select:none;display:flex;align-items:center;flex-shrink:0}
+.drag-handle:active{cursor:grabbing}
+
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);backdrop-filter:blur(4px);z-index:200;display:flex;align-items:center;justify-content:center;padding:1rem;opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
+.modal-overlay.active{opacity:1;visibility:visible}
+.modal{background:var(--bg2);border:1px solid var(--bg3);border-radius:var(--radius-lg);width:100%;max-width:480px;max-height:90vh;overflow-y:auto;box-shadow:0 8px 40px rgba(0,0,0,.4);transform:translateY(12px);transition:transform .25s ease}
+.modal-overlay.active .modal{transform:translateY(0)}
+.modal-head{padding:1rem 1.2rem .6rem;display:flex;align-items:center;justify-content:space-between}
+.modal-head h2{font-size:1.05rem;font-weight:700}
+.modal-close{width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;transition:var(--transition)}
+.modal-close:hover{background:var(--bg4)}
+.modal-body{padding:.4rem 1.2rem 1.2rem}
+.form-group{margin-bottom:.75rem}
+.form-group label{display:block;font-size:.78rem;font-weight:600;color:var(--tx2);margin-bottom:.3rem}
+.form-group .required::after{content:" *";color:var(--danger)}
+.form-row{display:flex;gap:.6rem}
+.form-row>.form-group{flex:1;min-width:0}
+.form-error{font-size:.72rem;color:var(--danger);margin-top:.2rem;display:none}
+.form-error.show{display:block}
+.modal-footer{display:flex;gap:.5rem;justify-content:flex-end;margin-top:.5rem}
+
+.cat-list{display:flex;flex-direction:column;gap:.4rem;margin-bottom:.7rem;max-height:320px;overflow-y:auto}
+.cat-item{display:flex;align-items:center;gap:.5rem;padding:.4rem .55rem;background:var(--bg);border-radius:var(--radius);border:1px solid var(--bg3)}
+.cat-color-dot{width:14px;height:14px;border-radius:50%;flex-shrink:0;border:2px solid rgba(255,255,255,.15)}
+.cat-name{flex:1;font-size:.85rem;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cat-name-input{font-size:.82rem;padding:.25rem .4rem;flex:1;min-width:0}
+.cat-add-row{display:flex;gap:.4rem;align-items:center}
+.cat-add-row input{flex:1;font-size:.82rem;padding:.4rem .55rem}
+.cat-msg{font-size:.72rem;margin-top:.3rem;min-height:1.1em}
+.cat-msg.error{color:var(--danger)}
+.cat-msg.ok{color:var(--green)}
+
+/* Backup modal extras */
+.backup-section{margin-bottom:1rem;padding:.8rem;background:var(--bg);border-radius:var(--radius);border:1px solid var(--bg3)}
+.backup-section h3{font-size:.88rem;font-weight:700;margin-bottom:.5rem;display:flex;align-items:center;gap:.35rem}
+.backup-section p{font-size:.78rem;color:var(--tx2);margin-bottom:.5rem;line-height:1.5}
+.backup-btns{display:flex;gap:.4rem;flex-wrap:wrap}
+.backup-info{font-size:.72rem;color:var(--tx3);margin-top:.4rem}
+.backup-info strong{color:var(--tx2)}
+.file-input-wrap{position:relative;display:inline-flex}
+.file-input-wrap input[type="file"]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.backup-result{font-size:.75rem;margin-top:.4rem;min-height:1em}
+.backup-result.ok{color:var(--green)}
+.backup-result.error{color:var(--danger)}
+
+footer{background:var(--bg2);border-top:1px solid var(--bg3);padding:.5rem 1.2rem;text-align:center;font-size:.72rem;color:var(--tx3)}
+.save-indicator{display:inline-flex;align-items:center;gap:.3rem}
+.save-dot{width:7px;height:7px;border-radius:50%;background:var(--green);display:inline-block}
+.footer-inner{display:flex;align-items:center;justify-content:center;gap:1rem;flex-wrap:wrap}
+.last-backup{font-size:.72rem;color:var(--tx3)}
+
+.empty-state{text-align:center;padding:4rem 1rem;color:var(--tx3)}
+.empty-state .empty-icon{font-size:3rem;margin-bottom:.8rem;opacity:.4}
+.empty-state p{font-size:.9rem}
+
+@media(max-width:640px){
+  .task-grid{grid-template-columns:1fr}
+  .search-box{width:130px}.search-box:focus{width:170px}
+  .header-top{gap:.5rem}.form-row{flex-direction:column;gap:0}
+  main{padding:.7rem}
+}
+@media(max-width:400px){.header-actions{flex-wrap:wrap;gap:.35rem}}
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--bg4);border-radius:3px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-top">
+    <div class="logo">
+      <img class="logo-img" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAIAAADYYG7QAAAAIGNIUk0AAHomAACAhAAA+gAAAIDoAAB1MAAA6mAAADqYAAAXcJy6UTwAAAAGYktHRAD/AP8A/6C9p5MAAAAJcEhZcwAACxMAAAsTAQCanBgAAAAHdElNRQfqAgoFOwvD3dUbAAAJ4ElEQVRYw+2Ya6xdV3HH//+ZtdY+z/vyNTH29SN2HRKTYJcUKyVQQVRUIA1NhVJaIZIWqsZS1W+pIB9cCYFoSh+EtoCQaClISUEI0n5JpFipAkkdm6oohDRyXnacOPa1fW3f17n37L3XWtMPxzZSco9jR1VrVaxP+5x9zsxv/9fM7FnDnDMuj2UwgvJ/jfHzRdBglxHQgOnyAgJw2QG5S/q1GQC7VB8k/2eAzAbmkM3y4PpiwV/zyQiQEOF5m5cMZGYkzSxlqFAFZrjgo/KNTSUTweB6mGzuAiayGUCnODqXf/xyemEmn1nKMZoBtHMSmomByZCMZszGZEiZGcyGnINwvCWb17l3Xtu8YnVIyWBGGcrkVqLBgEbJXmVf/mH/gZ/FM33LBhoIWDYCMORkTCYpSzJEY50lZUmZddZkjMaUNRrrrCmPt+XDN3X/4I7V7ZbkPNBsBcn5+ko9iFwRLpZ253eXHj+UVrVFBQbQDLCcyZQBIMHqLDFLMkkZ0SQZU2adJZpmk2gaB3Ap15ifqa/f0fjCFzd2upqzYaV4XzHtbRB6f76nv/eluHZUAKRklixHQ4ImQzKrMuqsySSZ1TlVhipZlazKVmWUyfoJZUKVc5msNFfntePuqScWv/6lo2cfbcVIfL1COZsqDxxPH/tmzyvO6QKhWbJeL1f9FMQ8YClX/Wx17noGQmJ22ZjsrELndlPPXptEQ8xVP9377a2b39ZKKYu8VqEVYigDCv77i3GpbxMtxmwAFbbUy4j53Zv0fVcXV63RkSZjxJGZuPfppYf3LswuZA/E5eySaTSmLAk+mcTsokk0TfCwka5U8/HJJxY2v61leYUdei2QmREA7OCJqIMKkkyJuYV09WruvrXzK5vDIMhImOHaTeFD72r/8S2ju7/ycsP7X5pq9RbqQCAbMySbZEg2Jnjl/Kl6/yNnmHDkxXJQKF6faysoNLg/v2RqYDSfbXYxvXeLfvmOkXYhVZ2cioicLQ3ZqjqtmQx/f/fmh/Ycft+NnbGx5uvd5GwifOn5xccefNVqv3C6wpDCNbQwxmiM5sQWe/maSd77iZF2wbJKRdBjxxcefvTlV44uTI43P/j+jZs2jlVVKoK+c/vkd37w/K5PviNnZEs4W5SpygHQ9NHF+bnFAiN1mYb5HV6pE6TOQlg/3vWbY52mDGh+8OCLn/78vpOno0qg2V/93YG/+dzOj3z4yrKMG6a6Yx3dt//IznetpUGUJKoqLfVizjY6XrxwYLauc+FxgTUUSFN2MS32884r3Y3biqpORdDH9x/d9Zl9rdbI+nVtoXfE4nx592ef3nHt5IYNXQDvuXH9b9/y/c2bu/d959ac4Zx+6x/2/+1f7ls9MebQTL3WSLebepDh75mh7YdGk9piL950bTi/3V/8yk+dtkc7Y2JNZUFrToyNL/eaex6ZBlDXad26TsP7akmccykZgIPPzc+fKBZnWosnG6wbQQpH1YHflaiGv+1jtjK1mK+7MgA5eH32hdP/9czCeGcVsw8hOAoNYmi4xvR0NYhcQrsdt36qe97Mqek42p4YKcadBc/g4Q1UGSrEMCCyTmmpnmjb6rFBQuGlwwtlj6Ntp5TlxRSr6ImRtvPQwg3sGICq7K+dagEgLcZ4+kTddE3PwsMXGoKqibnhbcNQhSQZ+tE36R1zNlWU/ciYHRjL9N6dY9fv6J46Uf3w0ZkTh5e2bt0IQFWWlstTM0tTG7oARGR+rj83k1qhE+gDvRfxInDmhjeqw7OsTlql2ENVGkcI4IrVrSDmLC8t1ZvW6qdunwLwR59ad9dd/7FqUgA4J88/N3vy5NL6DSODj2dO9fsLue28g3pRLxKUJJSXHtSsko+5d6p//EQpwrKM27dPXrO1M3N0dnKE3/zGwfvvOwhgdCx86d6dT+w9NH1sHuAje17IdV67bhBDnDm+HJdRqPPCIGyIFJQg4t5ElrG2kKxaiD/efwZgVaVGoffcc8OWTeHkK6dRVvd89ieHD82R6HbDzTdf+c/3/6TX63/3W0+tfcvE2HhR1wnA9JGe1SxUA6VQFipBJZBvLoYyytwp3L98/9itv7V6bDzMzZfXbBu//3s3PfbosePTZaslZZ0A6/frbW9fc/To7Edv/sfpl6rt17213Ql1nbzX46/0AlwQDSJB1AuDKIUX6OSHKiQxs0pNJydfTZ//s2dSsk6nWJivvectt278w11XffyOLe2uzs5W3ml/uf71D1x947u3LJyp102NFg2tygTYySP9QkOhLoh40oOBCAIvl75lkqHJWOaJTnPvv83t+sTjP/vpyc6Ib7dDzFYni5lvuaLTK6uYzGD9fr37Cx+47fe2xapU0W63AHjqWNlwPggLkUB40hkC6d9c2msN52A1VnW7B/5z/s7b9v7yDZ3rb1i1ZqoVAhcXqiOHZx/616d/9/Ydv3/nr87OLhvsr//pN+772lN/8ac/2vr2VWs2dGePxk4jBEigeIongzDBdPjhbvi7zCApSxKXERMn2t1+6fc/PPvYgzOGkqxzNmY6Lb72uWeuvmbqhl9bv7BY1pZu/5Mdh56bO/Dkia/e/eTyiTDZLRwkCAIRCM+szEEvSSEb3MioEwMlU40pSsHGmonJbCmm2qwWoZIK9vvl7k/uu3P3wvs/sqnZ8ou9KjRx+Nm5el7H2p2mhKaKJz1RCB1Rk87zrCNeBNBAzZERtWhiQAaykAbSjAZVKhBo5kgBWq1GTM2vfubZB77+4hXrW/1efeS5+XrOv3VysuOaTfFBtCCC0KuJMGZrjuk5b2/UU3PQmQKbr2oyQQwwo1EG/6XACAhpAjihEAKID6PN1vJM/9CxSiETzTXttY1grqGuIdIQBjFHU1KVpXHVljB4dF6MQoMRzfU3jnZar1qEgpkACCOQSYiKDIBIIZQQkMjtlhNCoY70EK8ahIUwCJxAoWK0Gu0Jt/E9nfOOXptMKwARKeapza0P3rZq/njp/cAclPSqQTWoemoQKZwUIoVoQ6XlfEt9i6ElrqWu7VxbtSXSID3hIE5EvfROpnd8bGx0XUgxX0I/RIGZ3fHpDaenqx89cKYzEnxBrxAhQTEIeJZSqIASSlFCAQW9wFEc4IQKCAWGWFo1n677ndGduyZztmGjspWP0uTg9ErL9tC3p/fcf3LmlZgqo5lSHCAwTwohhCeF9KCYOaEnlXQcoFCEKuKCjE757R+f2PbR0XOnKK6YZVxxCnt+gGIGVSmX08sHlqYPlkuLiRlCENCBSQMJAjQSpqSQJM7ngQgbo258U1i1tXCF5JTBC01kOGwsfJ4pZ6jywkOdC6+zprINdurCpnjhOfXPpcqwi5jlcfi3b4hyUUD/++uym8L+AugXQP/vgP4bDd8i16hNvxsAAAAASUVORK5CYII=" alt="Quick Taskboard">
+      <span class="logo-text">Quick Taskboard</span>
+    </div>
+    <div class="header-actions">
+      <button class="btn btn-primary" id="btnAdd" aria-label="タスクを追加">&#xFF0B; 追加</button>
+      <button class="btn btn-ghost" id="btnCatMgr" aria-label="カテゴリ管理">&#x1F3F7; カテゴリ管理</button>
+      <button class="btn btn-ghost" id="btnBackup" aria-label="バックアップ/復元">&#x1F4BE; バックアップ</button>
+      <button class="btn btn-ghost" id="btnArchiveDone" aria-label="完了タスクを一括アーカイブ">&#x1F4E6; 一括アーカイブ</button>
+      <label class="toggle-label">
+        <input type="checkbox" id="chkShowArchived" aria-label="アーカイブ済みタスクを表示">
+        アーカイブを表示
+      </label>
+    </div>
+  </div>
+  <div class="header-row2">
+    <input type="search" class="search-box" id="searchInput" placeholder="タイトル検索…" aria-label="タスクをタイトルで検索">
+    <select class="filter-select" id="filterStatus" aria-label="ステータスで絞り込み">
+      <option value="all">すべて</option><option value="todo">未着手</option><option value="doing">進行中</option><option value="done">完了</option>
+    </select>
+    <select class="filter-select" id="filterCategory" aria-label="カテゴリで絞り込み">
+      <option value="all">全カテゴリ</option><option value="uncategorized">未分類</option>
+    </select>
+    <select class="filter-select" id="sortSelect" aria-label="並び替え">
+      <option value="manual">手動順</option><option value="due-asc">期限 ↑</option><option value="due-desc">期限 ↓</option>
+    </select>
+  </div>
+</header>
+
+<main>
+  <div class="task-count" id="taskCount"></div>
+  <div class="task-grid" id="taskGrid"></div>
+  <div class="empty-state" id="emptyState" style="display:none">
+    <div class="empty-icon">&#x1F4CB;</div><p>タスクがありません。「&#xFF0B; 追加」で作成しましょう。</p>
+  </div>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <span class="save-indicator"><span class="save-dot" id="saveDot"></span> <span id="saveText">Saved</span></span>
+    <span class="last-backup" id="lastBackup"></span>
+  </div>
+</footer>
+
+<!-- Task Modal -->
+<div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <div class="modal-head"><h2 id="modalTitle">タスク追加</h2><button class="modal-close" id="modalClose" aria-label="閉じる">&#x2715;</button></div>
+    <div class="modal-body">
+      <input type="hidden" id="editId">
+      <div class="form-group"><label><span class="required">タイトル</span></label><input type="text" id="fTitle" placeholder="タスク名を入力" maxlength="120"><div class="form-error" id="errTitle">タイトルは必須です</div></div>
+      <div class="form-group"><label>説明</label><textarea id="fDesc" placeholder="詳細メモ（任意）" rows="3"></textarea></div>
+      <div class="form-row">
+        <div class="form-group"><label>期限</label><input type="date" id="fDue"></div>
+        <div class="form-group"><label>ステータス</label><select id="fStatus"><option value="todo">未着手</option><option value="doing">進行中</option><option value="done">完了</option></select></div>
+      </div>
+      <div class="form-group"><label>カテゴリ</label><select id="fCategory"></select></div>
+      <div class="modal-footer"><button class="btn btn-ghost" id="btnCancel">キャンセル</button><button class="btn btn-primary" id="btnSave">保存</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- Category Modal -->
+<div class="modal-overlay" id="catModalOverlay" role="dialog" aria-modal="true" aria-labelledby="catModalTitle">
+  <div class="modal">
+    <div class="modal-head"><h2 id="catModalTitle">&#x1F3F7; カテゴリ管理</h2><button class="modal-close" id="catModalClose" aria-label="閉じる">&#x2715;</button></div>
+    <div class="modal-body">
+      <div class="cat-list" id="catList"></div>
+      <div class="cat-add-row"><input type="text" id="catNewName" placeholder="新しいカテゴリ名" maxlength="30"><button class="btn btn-primary btn-sm" id="btnCatAdd" aria-label="カテゴリを追加">追加</button></div>
+      <div class="cat-msg" id="catMsg"></div>
+      <div class="modal-footer" style="margin-top:.8rem"><button class="btn btn-ghost" id="catModalDone">閉じる</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- Backup Modal -->
+<div class="modal-overlay" id="bkModalOverlay" role="dialog" aria-modal="true" aria-labelledby="bkModalTitle">
+  <div class="modal" style="max-width:520px">
+    <div class="modal-head"><h2 id="bkModalTitle">&#x1F4BE; バックアップ / 復元</h2><button class="modal-close" id="bkModalClose" aria-label="閉じる">&#x2715;</button></div>
+    <div class="modal-body">
+
+      <div class="backup-section">
+        <h3>&#x1F4E4; エクスポート（保存）</h3>
+        <p>全タスク・カテゴリ・設定をファイルに保存します。iCloud Drive等に置けば他端末と共有できます。</p>
+        <div class="backup-btns">
+          <button class="btn btn-primary btn-sm" id="btnExportJSON" aria-label="JSONバックアップ">JSON バックアップ</button>
+          <button class="btn btn-ghost btn-sm" id="btnExportCSV" aria-label="CSVエクスポート">CSV エクスポート</button>
+        </div>
+        <div class="backup-info" id="bkExportInfo"></div>
+      </div>
+
+      <div class="backup-section">
+        <h3>&#x1F4E5; インポート（復元）</h3>
+        <p>JSONバックアップファイルを読み込み、現在のデータを置き換えます。</p>
+        <div class="backup-btns">
+          <div class="file-input-wrap">
+            <button class="btn btn-primary btn-sm" aria-label="JSONファイルを選択">JSON ファイルを選択</button>
+            <input type="file" id="fileImportJSON" accept=".json,application/json" aria-label="JSONファイル選択">
+          </div>
+        </div>
+        <div class="backup-result" id="bkImportResult"></div>
+      </div>
+
+      <div class="backup-info" id="bkLastInfo"></div>
+      <div class="modal-footer" style="margin-top:.6rem"><button class="btn btn-ghost" id="bkModalDone">閉じる</button></div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+"use strict";
+
+var STORAGE_KEY="taskboard_v1",CAT_KEY="taskboard_v1_categories",UI_KEY="taskboard_v1_ui";
+var COLOR_PALETTE=["#2563EB","#16A34A","#DC2626","#F59E0B","#7C3AED","#0EA5E9","#DB2777","#4B5563","#22C55E","#A855F7"];
+var MAX_CAT=10,UNCAT="uncategorized";
+
+function $(id){return document.getElementById(id)}
+function genId(){return "id_"+Date.now().toString(36)+"_"+Math.random().toString(36).slice(2,7)}
+function todayStr(){return new Date().toISOString().slice(0,10)}
+function esc(s){var d=document.createElement("div");d.textContent=s;return d.innerHTML}
+function loadJSON(k,fb){try{var d=localStorage.getItem(k);return d?JSON.parse(d):fb}catch(e){return fb}}
+function saveJSON(k,v){localStorage.setItem(k,JSON.stringify(v))}
+function nowISO(){return new Date().toLocaleString("ja-JP",{year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit"})}
+
+var tasks=loadJSON(STORAGE_KEY,[]);
+var cats=loadJSON(CAT_KEY,[]);
+var ui=loadJSON(UI_KEY,{});
+
+for(var mi=0;mi<tasks.length;mi++){if(!tasks[mi].categoryId)tasks[mi].categoryId=UNCAT}
+
+var saveTimer=null;
+function showSaved(){$("saveDot").style.background="var(--green)";$("saveText").textContent="Saved";clearTimeout(saveTimer);saveTimer=setTimeout(function(){$("saveDot").style.background="var(--tx3)"},2000)}
+function saveTasks(){saveJSON(STORAGE_KEY,tasks);showSaved()}
+function saveCats(){saveJSON(CAT_KEY,cats);showSaved()}
+function saveUI(){saveJSON(UI_KEY,ui)}
+function showLastBackup(){
+  var lb=ui.lastBackup;
+  $("lastBackup").textContent=lb?("最終バックアップ: "+lb):"";
+  if($("bkLastInfo"))$("bkLastInfo").innerHTML=lb?"<strong>最終バックアップ:</strong> "+esc(lb):"まだバックアップしていません。";
+}
+
+function getCat(id){
+  if(id===UNCAT)return{id:UNCAT,name:"未分類",color:"#6b7084"};
+  for(var i=0;i<cats.length;i++){if(cats[i].id===id)return cats[i]}
+  return{id:UNCAT,name:"未分類",color:"#6b7084"};
+}
+function nextColor(){
+  var used={};for(var i=0;i<cats.length;i++)used[cats[i].color]=1;
+  for(var j=0;j<COLOR_PALETTE.length;j++){if(!used[COLOR_PALETTE[j]])return COLOR_PALETTE[j]}
+  return COLOR_PALETTE[cats.length%COLOR_PALETTE.length];
+}
+function addCat(name){
+  name=name.trim();if(!name)return"カテゴリ名を入力してください。";
+  if(cats.length>=MAX_CAT)return"カテゴリは最大"+MAX_CAT+"個までです。";
+  for(var i=0;i<cats.length;i++){if(cats[i].name===name)return"同名のカテゴリが既に存在します。"}
+  cats.push({id:genId(),name:name,color:nextColor(),createdAt:Date.now()});saveCats();return null;
+}
+function delCat(id){
+  cats=cats.filter(function(c){return c.id!==id});
+  for(var i=0;i<tasks.length;i++){if(tasks[i].categoryId===id)tasks[i].categoryId=UNCAT}
+  saveCats();saveTasks();
+}
+function renameCat(id,nn){
+  nn=nn.trim();if(!nn)return"名前を入力してください。";
+  var cat=null;for(var i=0;i<cats.length;i++){if(cats[i].id===id){cat=cats[i];break}}
+  if(!cat)return"カテゴリが見つかりません。";
+  for(var j=0;j<cats.length;j++){if(cats[j].id!==id&&cats[j].name===nn)return"同名のカテゴリが既にあります。"}
+  cat.name=nn;saveCats();return null;
+}
+
+function popCatSelect(sel,sid){
+  sel.innerHTML="";var o=document.createElement("option");o.value=UNCAT;o.textContent="未分類";sel.appendChild(o);
+  for(var i=0;i<cats.length;i++){var op=document.createElement("option");op.value=cats[i].id;op.textContent=cats[i].name;sel.appendChild(op)}
+  sel.value=sid||UNCAT;
+}
+function popCatFilter(){
+  var sel=$("filterCategory"),cur=sel.value;
+  sel.innerHTML='<option value="all">全カテゴリ</option><option value="uncategorized">未分類</option>';
+  for(var i=0;i<cats.length;i++){var o=document.createElement("option");o.value=cats[i].id;o.textContent=cats[i].name;sel.appendChild(o)}
+  var found=false;for(var j=0;j<sel.options.length;j++){if(sel.options[j].value===cur){found=true;break}}
+  sel.value=found?cur:"all";
+}
+
+function isOverdue(t){return t.dueDate&&t.status!=="done"&&t.dueDate<todayStr()}
+function fmtDate(d){if(!d)return"期限なし";var p=d.split("-");return parseInt(p[1])+"/"+parseInt(p[2])}
+var SL={todo:"未着手",doing:"進行中",done:"完了"};
+var SC={todo:"badge-todo",doing:"badge-doing",done:"badge-done"};
+
+function getList(){
+  var show=$("chkShowArchived").checked;
+  var list=show?tasks.slice():tasks.filter(function(t){return!t.archived});
+  var sf=$("filterStatus").value;if(sf!=="all")list=list.filter(function(t){return t.status===sf});
+  var cf=$("filterCategory").value;if(cf!=="all")list=list.filter(function(t){return t.categoryId===cf});
+  var q=$("searchInput").value.trim().toLowerCase();
+  if(q)list=list.filter(function(t){return t.title.toLowerCase().indexOf(q)!==-1});
+  var sort=$("sortSelect").value;
+  if(sort==="manual")list.sort(function(a,b){return a.order-b.order});
+  else if(sort==="due-asc")list.sort(function(a,b){var ad=a.dueDate||"9999",bd=b.dueDate||"9999";return ad<bd?-1:ad>bd?1:a.order-b.order});
+  else if(sort==="due-desc")list.sort(function(a,b){var ad=a.dueDate||"",bd=b.dueDate||"";if(!ad&&!bd)return a.order-b.order;if(!ad)return 1;if(!bd)return-1;return bd<ad?-1:bd>ad?1:a.order-b.order});
+  return list;
+}
+
+var dragSrcId=null;
+function onDS(e){dragSrcId=e.currentTarget.dataset.id;e.currentTarget.classList.add("dragging");e.dataTransfer.effectAllowed="move";e.dataTransfer.setData("text/plain",dragSrcId)}
+function onDE(e){e.currentTarget.classList.remove("dragging");document.querySelectorAll(".card").forEach(function(c){c.classList.remove("drag-over")});dragSrcId=null}
+function onDO(e){e.preventDefault();e.dataTransfer.dropEffect="move";e.currentTarget.classList.add("drag-over")}
+function onDL(e){e.currentTarget.classList.remove("drag-over")}
+function onDR(e){
+  e.preventDefault();e.currentTarget.classList.remove("drag-over");
+  var tid=e.currentTarget.dataset.id;if(!dragSrcId||dragSrcId===tid)return;
+  var si=-1,ti=-1;for(var i=0;i<tasks.length;i++){if(tasks[i].id===dragSrcId)si=i;if(tasks[i].id===tid)ti=i}
+  if(si<0||ti<0)return;var m=tasks.splice(si,1)[0];tasks.splice(ti,0,m);reorder();saveTasks();render();
+}
+function reorder(){for(var i=0;i<tasks.length;i++)tasks[i].order=i}
+
+function render(){
+  var list=getList(),grid=$("taskGrid");grid.innerHTML="";
+  if(list.length===0){$("emptyState").style.display="block";$("taskCount").textContent=""}
+  else{
+    $("emptyState").style.display="none";
+    var arc=0;for(var ai=0;ai<tasks.length;ai++){if(tasks[ai].archived)arc++}
+    var c="表示: "+list.length+"件";if(arc>0)c+=" / アーカイブ: "+arc+"件";
+    $("taskCount").textContent=c;
+  }
+  var isM=$("sortSelect").value==="manual";
+  for(var li=0;li<list.length;li++){
+    var task=list[li],cat=getCat(task.categoryId),cc=cat.color,od=isOverdue(task);
+    var card=document.createElement("div");card.className="card";card.dataset.id=task.id;
+    if(isM&&!task.archived){card.draggable=true;card.addEventListener("dragstart",onDS);card.addEventListener("dragend",onDE);card.addEventListener("dragover",onDO);card.addEventListener("dragleave",onDL);card.addEventListener("drop",onDR)}
+    var h='<span class="card-color-bar" style="background:'+esc(cc)+'"></span><div class="card-body"><div class="card-header">';
+    if(isM&&!task.archived)h+='<span class="drag-handle" title="ドラッグで並び替え" aria-label="ドラッグハンドル">&#x2807;</span>';
+    h+='<span class="card-title">'+esc(task.title)+'</span><span class="card-actions">';
+    h+='<button class="btn-edit" data-id="'+task.id+'" aria-label="編集" title="編集">&#x270E;</button>';
+    h+='<button class="btn-del" data-id="'+task.id+'" aria-label="削除" title="削除">&#x1F5D1;</button></span></div>';
+    if(task.description)h+='<div class="card-desc">'+esc(task.description)+'</div>';
+    h+='<div class="card-meta"><span class="badge '+SC[task.status]+'">'+SL[task.status]+'</span>';
+    h+='<span class="badge badge-category" style="background:'+esc(cc)+'">'+esc(cat.name)+'</span>';
+    if(od)h+='<span class="badge badge-overdue">&#x26A0; 期限超過</span>';
+    if(task.archived)h+='<span class="badge badge-archived">&#x1F4E6; アーカイブ</span>';
+    h+='<span class="card-due">&#x1F4C5; '+fmtDate(task.dueDate)+'</span>';
+    h+='<select class="card-status-select" data-id="'+task.id+'" aria-label="ステータス変更">';
+    h+='<option value="todo"'+(task.status==="todo"?" selected":"")+'>未着手</option>';
+    h+='<option value="doing"'+(task.status==="doing"?" selected":"")+'>進行中</option>';
+    h+='<option value="done"'+(task.status==="done"?" selected":"")+'>完了</option></select></div>';
+    if(task.archived)h+='<button class="btn btn-ghost btn-sm btn-restore" data-id="'+task.id+'" aria-label="アーカイブ解除">&#x21A9; 復元</button>';
+    h+='</div>';
+    card.innerHTML=h;grid.appendChild(card);
+  }
+  grid.querySelectorAll(".btn-del").forEach(function(b){b.onclick=function(){delTask(b.dataset.id)}});
+  grid.querySelectorAll(".btn-edit").forEach(function(b){b.onclick=function(){openEdit(b.dataset.id)}});
+  grid.querySelectorAll(".card-status-select").forEach(function(s){s.onchange=function(){chgStatus(s.dataset.id,s.value)}});
+  grid.querySelectorAll(".btn-restore").forEach(function(b){b.onclick=function(){restore(b.dataset.id)}});
+}
+
+function delTask(id){
+  var t=null;for(var i=0;i<tasks.length;i++){if(tasks[i].id===id){t=tasks[i];break}}
+  if(!t)return;if(!confirm("「"+t.title+"」を削除しますか？"))return;
+  tasks=tasks.filter(function(x){return x.id!==id});reorder();saveTasks();render();
+}
+function chgStatus(id,v){for(var i=0;i<tasks.length;i++){if(tasks[i].id===id){tasks[i].status=v;break}}saveTasks();render()}
+function restore(id){for(var i=0;i<tasks.length;i++){if(tasks[i].id===id){tasks[i].archived=false;break}}saveTasks();render()}
+
+function openModal(ed){
+  $("editId").value="";$("fTitle").value="";$("fDesc").value="";$("fDue").value="";$("fStatus").value="todo";
+  $("errTitle").classList.remove("show");$("modalTitle").textContent=ed?"タスク編集":"タスク追加";
+  popCatSelect($("fCategory"),UNCAT);$("modalOverlay").classList.add("active");
+  setTimeout(function(){$("fTitle").focus()},100);
+}
+function closeModal(){$("modalOverlay").classList.remove("active")}
+function openEdit(id){
+  var t=null;for(var i=0;i<tasks.length;i++){if(tasks[i].id===id){t=tasks[i];break}}if(!t)return;
+  openModal(true);$("editId").value=t.id;$("fTitle").value=t.title;$("fDesc").value=t.description||"";
+  $("fDue").value=t.dueDate||"";$("fStatus").value=t.status;popCatSelect($("fCategory"),t.categoryId||UNCAT);
+}
+function saveModal(){
+  var title=$("fTitle").value.trim();
+  if(!title){$("errTitle").classList.add("show");$("fTitle").focus();return}
+  $("errTitle").classList.remove("show");
+  var d={title:title,description:$("fDesc").value.trim(),dueDate:$("fDue").value||"",status:$("fStatus").value,categoryId:$("fCategory").value};
+  var eid=$("editId").value;
+  if(eid){for(var i=0;i<tasks.length;i++){if(tasks[i].id===eid){tasks[i].title=d.title;tasks[i].description=d.description;tasks[i].dueDate=d.dueDate;tasks[i].status=d.status;tasks[i].categoryId=d.categoryId;break}}}
+  else{tasks.push({id:genId(),title:d.title,description:d.description,dueDate:d.dueDate,status:d.status,categoryId:d.categoryId,color:"",order:tasks.length,createdAt:Date.now(),archived:false})}
+  saveTasks();closeModal();render();
+}
+
+function archiveDone(){
+  var tgts=tasks.filter(function(t){return t.status==="done"&&!t.archived});
+  if(tgts.length===0){alert("アーカイブ対象の完了タスクがありません。");return}
+  if(!confirm("完了タスク "+tgts.length+"件 をアーカイブしますか？"))return;
+  for(var i=0;i<tgts.length;i++)tgts[i].archived=true;saveTasks();render();
+}
+
+function openCatModal(){renderCatList();$("catNewName").value="";setCM("","");$("catModalOverlay").classList.add("active");setTimeout(function(){$("catNewName").focus()},100)}
+function closeCatModal(){$("catModalOverlay").classList.remove("active");popCatFilter();render()}
+function setCM(t,c){var e=$("catMsg");e.textContent=t;e.className="cat-msg"+(c?" "+c:"")}
+
+function renderCatList(){
+  var el=$("catList");el.innerHTML="";
+  if(cats.length===0){el.innerHTML='<div style="font-size:.82rem;color:var(--tx3);padding:.3rem">カテゴリはまだありません。下から追加してください。</div>';return}
+  for(var ci=0;ci<cats.length;ci++){
+    var c=cats[ci],row=document.createElement("div");row.className="cat-item";
+    row.innerHTML='<span class="cat-color-dot" style="background:'+esc(c.color)+'"></span><span class="cat-name">'+esc(c.name)+'</span><button class="btn btn-ghost btn-xs btn-cat-rename" data-id="'+c.id+'" aria-label="名前変更" title="名前変更">&#x270E;</button><button class="btn btn-danger btn-xs btn-cat-del" data-id="'+c.id+'" aria-label="削除" title="削除">&#x2715;</button>';
+    el.appendChild(row);
+  }
+  el.querySelectorAll(".btn-cat-del").forEach(function(b){b.onclick=function(){
+    if(!confirm("カテゴリを削除しますか？\n紐づくタスクは「未分類」になります。"))return;
+    delCat(b.dataset.id);renderCatList();setCM("削除しました。","ok");
+  }});
+  el.querySelectorAll(".btn-cat-rename").forEach(function(b){b.onclick=function(){
+    var id=b.dataset.id,cat=null;for(var i=0;i<cats.length;i++){if(cats[i].id===id){cat=cats[i];break}}if(!cat)return;
+    var row=b.closest(".cat-item"),ns=row.querySelector(".cat-name");
+    var inp=document.createElement("input");inp.type="text";inp.className="cat-name-input";inp.value=cat.name;inp.maxLength=30;
+    ns.replaceWith(inp);inp.focus();inp.select();
+    var done=false;function commit(){if(done)return;done=true;var err=renameCat(id,inp.value);if(err)setCM(err,"error");else setCM("名前を変更しました。","ok");renderCatList()}
+    inp.addEventListener("blur",commit);inp.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();inp.blur()}if(e.key==="Escape"){inp.value=cat.name;inp.blur()}});
+  }});
+}
+
+/* ========== BACKUP / RESTORE ========== */
+
+function downloadFile(content,filename,mime){
+  var blob=new Blob([content],{type:mime});
+  var url=URL.createObjectURL(blob);
+  var a=document.createElement("a");
+  a.href=url;a.download=filename;
+  document.body.appendChild(a);a.click();
+  setTimeout(function(){document.body.removeChild(a);URL.revokeObjectURL(url)},100);
+}
+
+function exportJSON(){
+  var data={
+    version:"taskboard_v1",
+    exportedAt:new Date().toISOString(),
+    tasks:tasks,
+    categories:cats,
+    ui:ui
+  };
+  var json=JSON.stringify(data,null,2);
+  var dateStr=todayStr().replace(/-/g,"");
+  downloadFile(json,"quick-taskboard-backup-"+dateStr+".json","application/json");
+  ui.lastBackup=nowISO();saveUI();showLastBackup();
+  $("bkExportInfo").textContent="JSON バックアップを保存しました ("+tasks.length+"件のタスク)";
+}
+
+function exportCSV(){
+  var header=["id","title","description","dueDate","status","categoryName","createdAt","order","archived"];
+  var lines=[header.join(",")];
+  for(var i=0;i<tasks.length;i++){
+    var t=tasks[i],cat=getCat(t.categoryId);
+    var row=[
+      csvCell(t.id),csvCell(t.title),csvCell(t.description||""),csvCell(t.dueDate||""),
+      csvCell(t.status),csvCell(cat.name),csvCell(t.createdAt?""+t.createdAt:""),
+      csvCell(""+(t.order||0)),csvCell(t.archived?"true":"false")
+    ];
+    lines.push(row.join(","));
+  }
+  var bom="\uFEFF";
+  var csv=bom+lines.join("\n");
+  var dateStr=todayStr().replace(/-/g,"");
+  downloadFile(csv,"quick-taskboard-"+dateStr+".csv","text/csv;charset=utf-8");
+  $("bkExportInfo").textContent="CSV エクスポート完了 ("+tasks.length+"件)";
+}
+
+function csvCell(s){
+  if(!s)return'""';
+  if(s.indexOf(",")!==-1||s.indexOf('"')!==-1||s.indexOf("\n")!==-1){
+    return'"'+s.replace(/"/g,'""')+'"';
+  }
+  return s;
+}
+
+function importJSON(file){
+  if(!file)return;
+  var reader=new FileReader();
+  reader.onload=function(e){
+    try{
+      var data=JSON.parse(e.target.result);
+      if(!data.tasks||!Array.isArray(data.tasks)){
+        setBkResult("エラー: 有効なバックアップファイルではありません。","error");return;
+      }
+      var msg="現在のデータを上書きして復元しますか？\n\n";
+      msg+="復元内容: タスク "+data.tasks.length+"件";
+      if(data.categories)msg+=", カテゴリ "+data.categories.length+"件";
+      if(data.exportedAt)msg+="\nバックアップ日時: "+data.exportedAt;
+      if(!confirm(msg))return;
+      tasks=data.tasks;
+      if(data.categories)cats=data.categories;
+      if(data.ui){
+        var oldLB=ui.lastBackup;
+        ui=data.ui;
+        if(oldLB&&!ui.lastBackup)ui.lastBackup=oldLB;
+      }
+      for(var i=0;i<tasks.length;i++){if(!tasks[i].categoryId)tasks[i].categoryId=UNCAT}
+      saveTasks();saveCats();saveUI();
+      popCatFilter();render();showLastBackup();
+      setBkResult("復元完了: タスク "+tasks.length+"件, カテゴリ "+cats.length+"件","ok");
+    }catch(err){
+      setBkResult("エラー: JSONの読み込みに失敗しました。","error");
+    }
+  };
+  reader.readAsText(file);
+}
+
+function setBkResult(t,c){var el=$("bkImportResult");el.textContent=t;el.className="backup-result"+(c?" "+c:"")}
+
+function openBkModal(){
+  $("bkExportInfo").textContent="";setBkResult("","");showLastBackup();
+  $("bkModalOverlay").classList.add("active");
+}
+function closeBkModal(){$("bkModalOverlay").classList.remove("active")}
+
+/* ========== EVENT BINDINGS ========== */
+
+$("btnAdd").onclick=function(){openModal(false)};
+$("modalClose").onclick=closeModal;$("btnCancel").onclick=closeModal;$("btnSave").onclick=saveModal;
+$("btnArchiveDone").onclick=archiveDone;$("btnCatMgr").onclick=openCatModal;
+$("catModalClose").onclick=closeCatModal;$("catModalDone").onclick=closeCatModal;
+$("btnBackup").onclick=openBkModal;$("bkModalClose").onclick=closeBkModal;$("bkModalDone").onclick=closeBkModal;
+$("btnExportJSON").onclick=exportJSON;$("btnExportCSV").onclick=exportCSV;
+$("fileImportJSON").onchange=function(e){var f=e.target.files[0];if(f)importJSON(f);e.target.value=""};
+
+$("modalOverlay").onclick=function(e){if(e.target===$("modalOverlay"))closeModal()};
+$("catModalOverlay").onclick=function(e){if(e.target===$("catModalOverlay"))closeCatModal()};
+$("bkModalOverlay").onclick=function(e){if(e.target===$("bkModalOverlay"))closeBkModal()};
+document.addEventListener("keydown",function(e){if(e.key==="Escape"){
+  if($("bkModalOverlay").classList.contains("active"))closeBkModal();
+  else if($("catModalOverlay").classList.contains("active"))closeCatModal();
+  else if($("modalOverlay").classList.contains("active"))closeModal();
+}});
+$("fTitle").oninput=function(){$("errTitle").classList.remove("show")};
+["fTitle","fDue"].forEach(function(id){$(id).addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();saveModal()}})});
+$("fDesc").addEventListener("keydown",function(e){if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();saveModal()}});
+$("btnCatAdd").onclick=function(){var err=addCat($("catNewName").value);if(err)setCM(err,"error");else{$("catNewName").value="";setCM("追加しました。","ok");renderCatList()}};
+$("catNewName").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();$("btnCatAdd").click()}});
+$("searchInput").oninput=render;$("filterStatus").onchange=render;
+$("filterCategory").onchange=function(){ui.selectedCategoryFilter=$("filterCategory").value;saveUI();render()};
+$("sortSelect").onchange=render;
+$("chkShowArchived").onchange=function(){ui.showArchived=$("chkShowArchived").checked;saveUI();render()};
+
+/* ========== INIT ========== */
+if(ui.showArchived)$("chkShowArchived").checked=true;
+popCatFilter();
+if(ui.selectedCategoryFilter){var s=$("filterCategory"),ok=false;for(var si=0;si<s.options.length;si++){if(s.options[si].value===ui.selectedCategoryFilter){ok=true;break}}if(ok)s.value=ui.selectedCategoryFilter}
+render();showSaved();showLastBackup();
+})();
+</script>
+</body>
+</html>
